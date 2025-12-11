@@ -1,0 +1,6 @@
+.git
+.gitlab-ci.yml
+Dockerfile
+.gitignore
+node_modules
+.env

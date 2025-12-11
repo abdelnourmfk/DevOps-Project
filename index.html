@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mini Projet DevOps - Site statique avec Docker et CI/CD GitLab">
+    <title>Mini Projet DevOps</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Mini Projet DevOps</h1>
+            <nav>
+                <a href="#about">À propos</a>
+                <a href="#features">Fonctionnalités</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="fade-in">
+                <h2>Bienvenue sur notre site DevOps</h2>
+                <p>Ce site est déployé automatiquement via CI/CD GitLab avec Docker !</p>
+                <button onclick="app.logAnalytics('hero_button', {action: 'clicked'})">En savoir plus</button>
+            </section>
+
+            <!-- About Section -->
+            <section id="about">
+                <h2>À propos</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3 class="card-title">🐳 Docker</h3>
+                        <p>Containerisation légère avec Nginx Alpine pour déploiement rapide et fiable.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card-title">🔄 CI/CD</h3>
+                        <p>Pipeline GitLab automatisé pour build, test et déploiement continu.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card-title">✅ Health Check</h3>
+                        <p>Vérification automatique de la santé du conteneur toutes les 30 secondes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features">
+                <h2>Fonctionnalités</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3 class="card-title">Performance</h3>
+                        <p>Image ultra-légère basée sur Alpine Linux (moins de 50MB).</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card-title">Sécurité</h3>
+                        <p>Fichiers inutiles exclus avec .dockerignore, conteneur optimisé.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card-title">Automatisation</h3>
+                        <p>Déploiement automatique sur chaque push vers la branche main.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card-title">Monitoring</h3>
+                        <p>Health checks intégrés pour assurer la disponibilité du service.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact">
+                <h2>Formulaire de Contact</h2>
+                <form>
+                    <div>
+                        <label for="name">Nom:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div>
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div>
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit">Envoyer</button>
+                </form>
+            </section>
+
+            <!-- Info Section -->
+            <section>
+                <h2>Informations Technique</h2>
+                <p><strong>Date:</strong> <span id="date"></span></p>
+                <p><strong>Base Image:</strong> nginx:1.25-alpine</p>
+                <p><strong>Port:</strong> 80</p>
+                <p><strong>Santé du service:</strong> <button onclick="app.checkHealth()">Vérifier</button></p>
+            </section>
+
+            <!-- Authors Section -->
+            <section id="authors">
+                <h2>Auteurs</h2>
+                <div id="authors-list" class="grid"></div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Mini Projet DevOps. Tous droits réservés.</p>
+            <p>Auteur: Abdelnour MOUFFOK, Younes BENNACEUR, Adel HAMZAOUI, Mohammed BAGHARNOUT | <a href="https://gitlab.com/abdelnourmfk/mini-projet-devops">GitLab Repository</a></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Set current date
+        document.getElementById('date').textContent = app.formatDate(new Date());
+        // Render authors list (populated by script.js)
+        if (typeof app.renderAuthors === 'function') app.renderAuthors();
+    </script>
+</body>
+</html>
